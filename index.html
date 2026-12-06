@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proxy</title>
+<form id="f" style="max-width:480px;margin:40px auto;font-family:sans-serif;display:grid;gap:10px">
+  <input id="token" type="password" placeholder="توکن" required>
+  <input id="site" type="url" placeholder="https://example.com" required>
+  <button>برو</button>
+</form>
+<script>
+  const WORKER = "https://sparkling-leaf-7628.mamad10-4fa.workers.dev";
+  document.getElementById("f").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const t = document.getElementById("token").value.trim();
+    const s = document.getElementById("site").value.trim();
+    location.href = `${WORKER}/${encodeURIComponent(t)}/${s}`;
+  });
+</script>
+</html>
